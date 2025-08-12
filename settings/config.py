@@ -11,7 +11,7 @@ class Settings(BaseSettings):
 
     API_KEY: SecretStr
 
-    model_config = SettingsConfigDict(env_file="../settings/envs/.env")
+    model_config = SettingsConfigDict(env_file=".env")
 
     @property
     def db_url(self):

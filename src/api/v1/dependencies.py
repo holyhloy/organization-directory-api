@@ -10,5 +10,5 @@ from src.db.session import get_session
 SessionDep = Annotated[AsyncSession, Depends(get_session)]
 
 async def verify_api_key(x_api_key: str = Header(..., alias="X-API-Key")):
-    if x_api_key != settings.API_KEY:
+    if x_api_key != settings.API_KEY.get_secret_value():
         raise HTTPException(status_code=401, detail="Invalid API Key")
